@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор кролівництва</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f7f9;
+            margin: 0;
+            padding: 0;
+            color: #222;
+            text-align: center;
+        }
+
+        header {
+            background: linear-gradient(135deg, #4CAF50, #66BB6A);
+            color: white;
+            padding: 40px 20px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        section {
+            padding: 30px 20px;
+        }
+
+        form {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+            display: inline-block;
+            max-width: 400px;
+            width: 90%;
+            margin-bottom: 40px;
+        }
+
+        form label {
+            display: block;
+            margin: 15px 0 5px;
+            font-weight: bold;
+        }
+
+        form input,
+        form select,
+        form button {
+            width: 100%;
+            padding: 10px;
+            border-radius: 15px;
+            border: 1px solid #ccc;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        form button {
+            background: linear-gradient(135deg, #66BB6A, #43A047);
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        form button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(135deg, #43A047, #388E3C);
+        }
+
+        #results,
+        #maleResults {
+            margin-top: 20px;
+            text-align: left;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+        }
+
+        @media(max-width:420px) {
+            header h1 {
+                font-size: 1.5rem;
+            }
+
+            form {
+                width: 95%;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Калькулятор кролівництва</h1>
+        <p><strong>Допомога господарю:</strong> цей калькулятор призначений для планування розведення кроликів. Він
+            допомагає
+            визначити оптимальні дати для злучок, очікувані дати окролу, відлучення малюків та наступні злучки.
+            Використовуючи
+            його, господар може ефективно організувати процес розведення, забезпечити здоров’я самок і самців, та
+            дотримуватись
+            рекомендованих інтервалів між злучками.</p>
+
+    </header>
+
+    <section>
+        <h2>Кроличка (самка)</h2>
+        <form id="femaleForm">
+            <label for="calcType">Обрати спосіб розрахунку:</label>
+            <select id="calcType" onchange="toggleInput()">
+                <option value="">Оберіть</option>
+                <option value="birth">Від дати народження</option>
+                <option value="mating">Від дати злучки</option>
+            </select>
+
+            <div id="birthDiv" style="display:none;">
+                <label for="birthDate">Дата народження:</label>
+                <input type="date" id="birthDate">
+            </div>
+
+            <div id="matingDiv" style="display:none;">
+                <label for="matingDate">Дата злучки:</label>
+                <input type="date" id="matingDate">
+            </div>
+
+            <button type="button" onclick="calculateFemale()">Розрахувати дати</button>
+        </form>
+        <div id="results"></div>
+    </section>
+
+    <section>
+        <h2>Кролик (самець)</h2>
+        <form id="maleForm">
+            <label for="maleBirthDate">Дата народження:</label>
+            <input type="date" id="maleBirthDate">
+            <button type="button" onclick="calculateMale()">Розрахувати період спаровування</button>
+        </form>
+        <div id="maleResults"></div>
+    </section>
+
+    <script>
+        function toggleInput() {
+            const type = document.getElementById("calcType").value;
+            document.getElementById("birthDiv").style.display = (type === "birth") ? "block" : "none";
+            document.getElementById("matingDiv").style.display = (type === "mating") ? "block" : "none";
+        }
+
+        function calculateFemale() {
+            const type = document.getElementById("calcType").value;
+            const resultsDiv = document.getElementById("results");
+            if (!type) {
+                resultsDiv.innerHTML = "Будь ласка, оберіть спосіб розрахунку.";
+                return;
+            }
+
+            let output = "";
+            let birthDate, firstMating, controlMating, birthNext, weaningDate, nextMating;
+
+            if (type === "birth") {
+                const birthInput = document.getElementById("birthDate").value;
+                if (!birthInput) {
+                    resultsDiv.innerHTML = "Будь ласка, введіть дату народження.";
+                    return;
+                }
+                birthDate = new Date(birthInput);
+
+                firstMating = new Date(birthDate);
+                firstMating.setDate(firstMating.getDate() + 150); // дата готовності до першої злучки (~5 місяців)
+                controlMating = new Date(firstMating);
+                controlMating.setDate(controlMating.getDate() + 7);
+                birthNext = new Date(firstMating);
+                birthNext.setDate(birthNext.getDate() + 31);
+                weaningDate = new Date(birthNext);
+                weaningDate.setDate(weaningDate.getDate() + 60);
+                nextMating = new Date(weaningDate);
+                nextMating.setDate(nextMating.getDate() + 14);
+
+                output += "<h3>Кроличка (самка)</h3>";
+                output += `Дата готовності до першої злучки: ${firstMating.toLocaleDateString()}<br>`;
+                output += `Контрольна злучка: ${controlMating.toLocaleDateString()}<br>`;
+                output += `Очікувана дата окролу: ${birthNext.toLocaleDateString()}<br>`;
+                output += `Дата відлучення малюків: ${weaningDate.toLocaleDateString()}<br>`;
+                output += `Наступна злучка після відлучення: ${nextMating.toLocaleDateString()}<br>`;
+                output += "Рекомендації: забезпечте відпочинок та перевірку здоров'я після кожного окролу.";
+
+            } else if (type === "mating") {
+                const matingInput = document.getElementById("matingDate").value;
+                if (!matingInput) {
+                    resultsDiv.innerHTML = "Будь ласка, введіть дату злучки.";
+                    return;
+                }
+
+                const matingDate = new Date(matingInput);
+
+                // Підказка червоним про мінімальний вік (4 місяці)
+                output += `<p style="color:red;"><em>Рекомендація: кроличці має бути, мінімум 4 місяці,від дня народження.</em></p>`;
+
+                firstMating = new Date(matingDate); // фактична злучка
+                controlMating = new Date(firstMating);
+                controlMating.setDate(controlMating.getDate() + 7);
+                birthNext = new Date(firstMating);
+                birthNext.setDate(birthNext.getDate() + 31);
+                weaningDate = new Date(birthNext);
+                weaningDate.setDate(weaningDate.getDate() + 60);
+                nextMating = new Date(weaningDate);
+                nextMating.setDate(nextMating.getDate() + 14);
+
+                output += "<h3>Кроличка (самка)</h3>";
+                output += `Контрольна злучка: ${controlMating.toLocaleDateString()}<br>`;
+                output += `Очікувана дата окролу: ${birthNext.toLocaleDateString()}<br>`;
+                output += `Дата відлучення малюків: ${weaningDate.toLocaleDateString()}<br>`;
+                output += `Наступна злучка після відлучення: ${nextMating.toLocaleDateString()}<br>`;
+                output += "Рекомендації: забезпечте відпочинок та перевірку здоров'я після кожного окролу.";
+            }
+
+            resultsDiv.innerHTML = output;
+        }
+
+        function calculateMale() {
+            const birthInput = document.getElementById("maleBirthDate").value;
+            const maleResultsDiv = document.getElementById("maleResults");
+            if (!birthInput) {
+                maleResultsDiv.innerHTML = "Будь ласка, введіть дату народження.";
+                return;
+            }
+            const birthDate = new Date(birthInput);
+
+            const matingStart = new Date(birthDate);
+            matingStart.setDate(matingStart.getDate() + 150); // початок спаровування (~5 місяців)
+            const matingEnd = new Date(birthDate);
+            matingEnd.setDate(matingEnd.getDate() + 1095); // кінець спаровування (~3 роки)
+
+            let output = "<h3>Кролик (самець)</h3>";
+            output += `Вік для початку спаровування: ${matingStart.toLocaleDateString()}<br>`;
+            output += `Рекомендований період спаровування до: ${matingEnd.toLocaleDateString()}<br>`;
+            output += "Рекомендації: перевіряйте здоров'я та стан самця перед кожною злучкою.<br>";
+
+            maleResultsDiv.innerHTML = output;
+        }
+    </script>
+
+    <div style="text-align: center; margin: 20px 0;">
+        <a href="index.html" style="
+            display: inline-block;
+            background-color: #4CAF50;
+            color: white;
+            font-weight: bold;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            transition: background-color 0.3s, transform 0.2s;
+       " onmouseover="this.style.backgroundColor='#45a049'; this.style.transform='scale(1.05)';"
+            onmouseout="this.style.backgroundColor='#4CAF50'; this.style.transform='scale(1)';">
+            На головну
+        </a>
+    </div>
+
+</body>
+
+</html>

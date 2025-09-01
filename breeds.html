@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Породи кролів в Україні — повний довідник</title>
+    <meta name="description"
+        content="Найповніший довідник порід кролів, які реально утримують в Україні: м’ясні, хутрові, велетенські й декоративні. Вага, продуктивність, характер, переваги та недоліки." />
+    <style>
+        :root {
+            --bg: #f5f7f7;
+            --fg: #222;
+            --muted: #5b5b5b;
+            --card: #ffffff;
+            --brand: #2e7d32;
+            --brand-2: #43a047;
+            --soft: 0 6px 18px rgba(0, 0, 0, .08);
+            --radius: 18px;
+            --radius-sm: 12px;
+            --maxw: 1100px;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Noto Sans", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+            background: var(--bg);
+            color: var(--fg);
+            line-height: 1.75;
+        }
+
+        header {
+            background: linear-gradient(90deg, var(--brand), var(--brand-2));
+            color: #fff;
+            padding: 28px 16px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0 0 6px;
+            font-size: clamp(22px, 3.6vw, 36px);
+            letter-spacing: .2px
+        }
+
+        header p {
+            margin: 0 auto;
+            max-width: var(--maxw);
+            opacity: .95
+        }
+
+        .wrap {
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding: 18px 16px 36px
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-start;
+            margin: 16px 0 14px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 999px;
+            border: 0;
+            cursor: pointer;
+            background: var(--brand);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: var(--soft)
+        }
+
+        .btn.secondary {
+            background: #e8f5e9;
+            color: var(--brand);
+            font-weight: 700
+        }
+
+        .note {
+            background: #fff;
+            border-radius: var(--radius);
+            box-shadow: var(--soft);
+            padding: 16px 16px;
+        }
+
+        .note p {
+            margin: .4rem 0;
+            color: var(--muted)
+        }
+
+        .grid {
+            display: grid;
+            gap: 16px;
+            margin-top: 18px;
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        @media (max-width:960px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media (max-width:640px) {
+            .grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--soft);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover
+        }
+
+        .card .body {
+            padding: 14px 14px 16px
+        }
+
+        .card h3 {
+            margin: .2rem 0 .35rem;
+            font-size: 1.1rem
+        }
+
+        .meta {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: .2rem 0 .6rem
+        }
+
+        .chip {
+            font-size: .78rem;
+            background: #eef7ee;
+            border-radius: 999px;
+            padding: 4px 10px;
+            color: #2d6a2d;
+            border: 1px solid #d5ead6
+        }
+
+        .card p {
+            margin: .45rem 0
+        }
+
+        .list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 8px 0 0;
+            padding: 0;
+            list-style: none
+        }
+
+        .list li {
+            background: #f0f6f0;
+            border: 1px solid #dceadc;
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-size: .82rem
+        }
+
+        footer {
+            padding: 24px 16px;
+            text-align: center;
+            color: #666
+        }
+
+        /* 📱 Адаптив під 420px */
+        @media (max-width:420px) {
+            header {
+                padding: 22px 12px
+            }
+
+            .btn {
+                width: 100%
+            }
+
+            .card img {
+                height: 180px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Породи кролів в Україні — повний довідник</h1>
+        <p>М’ясні, хутрові, велетенські та декоративні породи, які реально тримають в Україні: вага, продуктивність,
+            плюси/мінуси, поради з утримання.</p>
+    </header>
+
+    <div class="wrap">
+
+        <div class="note" id="intro">
+            <h2 style="margin-top:0">Поради : плюси та мінуси вибору</h2>
+
+            <p>Нижче подані картки порід із короткими технічними характеристиками: <strong>тип використання</strong>
+                (м’ясо / хутро / декоративні), <strong>середня вага</strong>, <strong>темпи росту</strong>,
+                <strong>витрати корму</strong>, <strong>адаптація до клімату України</strong>,
+                <strong>плодючість</strong>, а також <strong>переваги й ризики</strong>. Фото ілюстративні.
+            </p>
+            <p>Для м’ясного напряму в Україні практичні: <em>каліфорнійський, новозеландський білий, бургундський,
+                    фландр (бельгійський велетень), сірий/білий велетні</em>. Для хутра: <em>рекс, радянська шиншила,
+                    віденський блакитний, чорно-бурий, полтавське срібло</em>. Декоративні: <em>французький/карликовий
+                    баран, голландський карлик, левеня</em>. Компроміс між продуктивністю й витривалістю часто дають
+                вітчизняні лінії велетнів.</p>
+        </div>
+
+        <div class="note" id="toc" style="margin-top:16px">
+            <strong>Швидка навігація:</strong>
+            <ul class="list">
+                <li><a href="#californian">Каліфорнійський</a></li>
+                <li><a href="#nzw">Новозеландський білий</a></li>
+                <li><a href="#burgundy">Бургундський</a></li>
+                <li><a href="#flandr">Фландр (бельгійський велетень)</a></li>
+                <li><a href="#grey-giant">Сірий велетень</a></li>
+                <li><a href="#white-giant">Білий велетень</a></li>
+                <li><a href="#chinch-sov">Шиншила радянська</a></li>
+                <li><a href="#chinch-giant">Шиншила велика</a></li>
+                <li><a href="#rex">Рекс</a></li>
+                <li><a href="#vienna-blue">Віденський блакитний</a></li>
+                <li><a href="#black-brown">Чорно-бурий</a></li>
+                <li><a href="#poltava-silver">Полтавське срібло</a></li>
+                <li><a href="#butterfly">Метелик (англійський плямистий)</a></li>
+                <li><a href="#satin">Сатиновий</a></li>
+                <li><a href="#termond">Термонський</a></li>
+                <li><a href="#himalayan">Гімалайський</a></li>
+                <li><a href="#angora">Ангорський</a></li>
+                <li><a href="#french-lop">Французький баран</a></li>
+                <li><a href="#dwarf-lop">Карликовий баран</a></li>
+                <li><a href="#netherland">Голландський карлик</a></li>
+                <li><a href="#lionhead">Левеня (Lionhead)</a></li>
+            </ul>
+        </div>
+
+        <!-- GRID OF BREEDS -->
+        <div class="grid">
+
+            <!-- Каліфорнійський -->
+            <article class="card" id="californian">
+                <img src="breeds/californian-rabbit.jpg" alt="Каліфорнійський кріль">
+
+                <div class="body">
+                    <h3>Каліфорнійський</h3>
+                    <div class="meta">
+                        <span class="chip">м’ясо</span>
+                        <span class="chip">4–5 кг</span>
+                        <span class="chip">швидкий ріст</span>
+                        <span class="chip">адаптується в UA</span>
+                    </div>
+                    <p>Одна з найпоширеніших м’ясних порід на українських фермах. Типове біле хутро з темними
+                        відмітинами (вуха, ніс, лапи, хвіст). Висока конверсія корму, рання статева зрілість, добрі
+                        материнські якості.</p>
+                    <p><strong>Плюси:</strong> стабільний приріст, вихід м’яса, однорідні туші. <strong>Мінуси:</strong>
+                        чутливість до перегріву, вимогливість до гігієни при інтенсивному утриманні.</p>
+                </div>
+            </article>
+
+            <!-- Новозеландський білий -->
+            <article class="card" id="nzw">
+                <img src="breeds/new-zealand-white.webp" alt="Новозеландський білий">
+
+                <div class="body">
+                    <h3>Новозеландський білий</h3>
+                    <div class="meta">
+                        <span class="chip">м’ясо</span><span class="chip">4–5 кг</span><span class="chip">швидкий
+                            ріст</span>
+                    </div>
+                    <p>Промислова м’ясна порода із хорошим балансом між ростом і витратами корму. Часто використовується
+                        у кросах із каліфорнійським.</p>
+                    <p><strong>Плюси:</strong> вирівняті помети, спокійний темперамент. <strong>Мінуси:</strong>
+                        потребує стабільного раціону з якісним сіном.</p>
+                </div>
+            </article>
+
+            <!-- Бургундський -->
+            <article class="card" id="burgundy">
+                <img src="breeds/burgundy-rabbit.webp" alt="Бургундський кролик">
+
+                <div class="body">
+                    <h3>Бургундський</h3>
+                    <div class="meta">
+                        <span class="chip">м’ясо</span><span class="chip">3.8–4.8 кг</span><span class="chip">економний
+                            корм</span>
+                    </div>
+                    <p>Рудувате забарвлення, міцний і компактний корпус. Добре показує себе у невеликих приватних
+                        господарствах України, де важлива простота відгодівлі.</p>
+                    <p><strong>Плюси:</strong> невибагливість, швидкий старт росту. <strong>Мінуси:</strong> тонша
+                        шкурка порівняно з велетнями.</p>
+                </div>
+            </article>
+
+            <!-- Фландр -->
+            <article class="card" id="flandr">
+                <img src="breeds/flandre.jpg" alt="Фландр (бельгійський велетень)">
+
+                <div class="body">
+                    <h3>Фландр (бельгійський велетень)</h3>
+                    <div class="meta">
+                        <span class="chip">м’ясо</span><span class="chip">7–10 кг</span><span
+                            class="chip">велетенська</span>
+                    </div>
+                    <p>Гігант з високим потенціалом забійної маси, але потребує простору, якісних кормів і ретельного
+                        менеджменту.</p>
+                    <p><strong>Плюси:</strong> вражаюча маса, великі шкури. <strong>Мінуси:</strong> вища собівартість,
+                        повільніший ріст ніж у бройлерних ліній.</p>
+                </div>
+            </article>
+
+            <!-- Сірий велетень -->
+            <article class="card" id="grey-giant">
+                <img src="breeds/gray-giant.webp" alt="Сірий велетень">
+
+                <div class="body">
+                    <h3>Сірий велетень (українська селекція)</h3>
+                    <div class="meta"><span class="chip">м’ясо/шкура</span><span class="chip">5–7 кг</span><span
+                            class="chip">витривалі</span></div>
+                    <p>Класика для українського клімату: добре переносить перепади температур, дає пристойну масу і
+                        шкіру.</p>
+                    <p><strong>Плюси:</strong> адаптація до умов, невибагливість. <strong>Мінуси:</strong> нижча
+                        швидкість росту за кроси типу каліфорнійця.</p>
+                </div>
+            </article>
+
+            <!-- Білий велетень -->
+            <article class="card" id="white-giant">
+                <img src="breeds/white-giant.jpg" alt="Білий велетень">
+
+                <div class="body">
+                    <h3>Білий велетень</h3>
+                    <div class="meta"><span class="chip">м’ясо/шкура</span><span class="chip">5–6 кг</span></div>
+                    <p>Великі, з білим густим хутром. Часто використовують у схрещуваннях для покращення розміру туші й
+                        шкури.</p>
+                    <p><strong>Плюси:</strong> універсальність. <strong>Мінуси:</strong> потребує сухого приміщення й
+                        вентиляції.</p>
+                </div>
+            </article>
+
+            <!-- Радянська шиншила -->
+            <article class="card" id="chinch-sov">
+                <img src="breeds/chinchilla-soviet.jpg" alt="Шиншила радянська">
+
+                <div class="body">
+                    <h3>Шиншила радянська</h3>
+                    <div class="meta"><span class="chip">хутро/м’ясо</span><span class="chip">5–6 кг</span><span
+                            class="chip">щільна шкура</span></div>
+                    <p>Густе «шиншилове» забарвлення шкури. Популярна в Україні як компроміс: добрий розмір + цінне
+                        хутро.</p>
+                    <p><strong>Плюси:</strong> цінна шкура, витривалість. <strong>Мінуси:</strong> повільніший фініш
+                        росту за м’ясні кроси.</p>
+                </div>
+            </article>
+
+            <!-- Шиншила велика -->
+            <article class="card" id="chinch-giant">
+                <img src="breeds/chinchilla-large.jpg" alt="Шиншила велика">
+
+                <div class="body">
+                    <h3>Шиншила велика</h3>
+                    <div class="meta"><span class="chip">хутро/м’ясо</span><span class="chip">5.5–7 кг</span></div>
+                    <p>Ближча до велетнів за масою, зберігає якість шкури. Добре почувається в умовах помірного клімату.
+                    </p>
+                    <p><strong>Плюси:</strong> більша шкура. <strong>Мінуси:</strong> вища потреба в кормах.</p>
+                </div>
+            </article>
+
+            <!-- Рекс -->
+            <article class="card" id="rex">
+                <img src="breeds/rex.jpg" alt="Рекс">
+
+                <div class="body">
+                    <h3>Рекс</h3>
+                    <div class="meta"><span class="chip">хутро/декор</span><span class="chip">3–4.5 кг</span><span
+                            class="chip">оксамитове хутро</span></div>
+                    <p>Знамените оксамитове хутро з коротким остевим волосом. В Україні тримають і як хутрових, і як
+                        декоративних.</p>
+                    <p><strong>Плюси:</strong> преміальна шкура. <strong>Мінуси:</strong> чутливі до сирості, потрібна
+                        сухість у клітці.</p>
+                </div>
+            </article>
+
+            <!-- Віденський блакитний -->
+            <article class="card" id="vienna-blue">
+                <img src="breeds/vienna-blue.webp" alt="Віденський блакитний">
+
+                <div class="body">
+                    <h3>Віденський блакитний</h3>
+                    <div class="meta"><span class="chip">хутро/м’ясо</span><span class="chip">4–5 кг</span></div>
+                    <p>Ефектне блакитне хутро, спокійна поведінка. Добре підходить для невеликих господарств, де важлива
+                        невибагливість.</p>
+                    <p><strong>Плюси:</strong> декоративність + практичність. <strong>Мінуси:</strong> не б’є рекордів
+                        по приросту.</p>
+                </div>
+            </article>
+
+            <!-- Чорно-бурий -->
+            <article class="card" id="black-brown">
+                <img src="breeds/black-brown.jpg" alt="Чорно-бурий">
+                <div class="body">
+                    <h3>Чорно-бурий</h3>
+                    <div class="meta"><span class="chip">хутро/м’ясо</span><span class="chip">5–7 кг</span><span
+                            class="chip">витривалі</span></div>
+                    <p>Хутро з характерним відтінком: чорні та бурі зони. Добре переносить українські умови, годиться як
+                        універсальна порода.</p>
+                    <p><strong>Плюси:</strong> міцне здоров’я. <strong>Мінуси:</strong> нерівномірність забарвлення у
+                        пометах.</p>
+                </div>
+            </article>
+
+            <!-- Полтавське срібло -->
+            <article class="card" id="poltava-silver">
+                <img src="breeds/poltava-silver.jpg" alt="Полтавське срібло">
+                <div class="body">
+                    <h3>Полтавське срібло</h3>
+                    <div class="meta"><span class="chip">хутро/м’ясо</span><span class="chip">4.5–6 кг</span></div>
+                    <p>Вітчизняна «срібляста» лінія (аналог групи Argenté). Цінується за красивий сріблястий тон шкурки
+                        та пристойну
+                        масу.</p>
+                    <p><strong>Плюси:</strong> шкурка з «сріблом», адаптованість. <strong>Мінуси:</strong> забарвлення
+                        формується з
+                        віком — молодняк темніший.</p>
+                </div>
+            </article>
+
+            <!-- Метелик -->
+            <article class="card" id="butterfly">
+                <img src="breeds/butterfly.jpg" alt="Метелик (англійський плямистий)">
+                <div class="body">
+                    <h3>Метелик (англійський плямистий)</h3>
+                    <div class="meta"><span class="chip">шкура/декор</span><span class="chip">3–4.5 кг</span><span
+                            class="chip">плямистий малюнок</span></div>
+                    <p>Впізнаваний «метелик» на носі та плями по боках. В Україні тримають як декоративних і заради
+                        цікавих шкур.
+                    </p>
+                    <p><strong>Плюси:</strong> ефектний вигляд. <strong>Мінуси:</strong> варіативність малюнку — не всі
+                        кроленята
+                        дають «ідеальний» рисунок.</p>
+                </div>
+            </article>
+
+            <!-- Сатиновий -->
+            <article class="card" id="satin">
+                <img src="breeds/satin.jpg" alt="Сатиновий кріль">
+                <div class="body">
+                    <h3>Сатиновий</h3>
+                    <div class="meta"><span class="chip">хутро</span><span class="chip">3.5–4.8 кг</span><span
+                            class="chip">блиск
+                            хутра</span></div>
+                    <p>Славиться переливом хутра завдяки будові волосся. Утримують для отримання якісних шкур та як
+                        декоративних.
+                    </p>
+                    <p><strong>Плюси:</strong> преміальний блиск. <strong>Мінуси:</strong> вимогливість до чистоти й
+                        раціону для
+                        збереження якості хутра.</p>
+                </div>
+            </article>
+
+            <!-- Термонський -->
+            <article class="card" id="termond">
+                <img src="breeds/termond.jpg" alt="Термонський кріль">
+                <div class="body">
+                    <h3>Термонський (Termonde)</h3>
+                    <div class="meta"><span class="chip">м’ясо</span><span class="chip">4–5.5 кг</span></div>
+                    <p>Світлі шкурки, доволі рівний ріст. Трапляється у приватних господарствах України як альтернатива
+                        новозеландцям.</p>
+                    <p><strong>Плюси:</strong> спокій. <strong>Мінуси:</strong> менша поширеність — складніше знайти
+                        племматеріал.
+                    </p>
+                </div>
+            </article>
+
+            <!-- Гімалайський -->
+            <article class="card" id="himalayan">
+                <img src="breeds/himalayan.webp" alt="Гімалайський кролик">
+                <div class="body">
+                    <h3>Гімалайський</h3>
+                    <div class="meta"><span class="chip">шкура/декор</span><span class="chip">2.5–3.5 кг</span><span
+                            class="chip">темні мітки</span></div>
+                    <p>Контрастні темні «точки» на білому тлі. У нас радше декоративний/шкурковий напрям, ніж м’ясний.
+                    </p>
+                    <p><strong>Плюси:</strong> ефектний окрас. <strong>Мінуси:</strong> невеликі розміри, чутливість до
+                        холоду без
+                        укриття.</p>
+                </div>
+            </article>
+
+            <!-- Ангорський -->
+            <article class="card" id="angora">
+                <img src="breeds/angora.jpeg" alt="Ангорський кріль">
+                <div class="body">
+                    <h3>Ангорський</h3>
+                    <div class="meta"><span class="chip">вовна/декор</span><span class="chip">3–4 кг</span><span
+                            class="chip">стрижка вовни</span></div>
+                    <p>Довга м’яка шерсть, яку зрізають для виробництва ангори. Вимагає розчісування, сухих кліток і
+                        збалансованого
+                        білка у раціоні.</p>
+                    <p><strong>Плюси:</strong> висока ціна вовни. <strong>Мінуси:</strong> трудомісткий догляд.</p>
+                </div>
+            </article>
+
+            <!-- Французький баран -->
+            <article class="card" id="french-lop">
+                <img src="breeds/french-lop.jpg" alt="Французький баран">
+                <div class="body">
+                    <h3>Французький баран</h3>
+                    <div class="meta"><span class="chip">декор/м’ясо</span><span class="chip">5–7 кг</span><span
+                            class="chip">висячі
+                            вуха</span></div>
+                    <p>Масивні декоративні «великани» з висячими вухами. Часто утримують у приватних господарствах;
+                        доброзичливі,
+                        спокійні.</p>
+                    <p><strong>Плюси:</strong> характер, ефектний вигляд. <strong>Мінуси:</strong> потребує простору,
+                        схильність до
+                        перегріву.</p>
+                </div>
+            </article>
+
+            <!-- Карликовий баран -->
+            <article class="card" id="dwarf-lop">
+                <img src="breeds/dwarf-lop.jpg" alt="Карликовий баран">
+                <div class="body">
+                    <h3>Карликовий баран</h3>
+                    <div class="meta"><span class="chip">декор</span><span class="chip">1.4–2.2 кг</span></div>
+                    <p>Зменшена версія «баранів» для домашнього утримання. Ніжні, потребують чистоти і контролю ваги.
+                    </p>
+                    <p><strong>Плюси:</strong> компактність. <strong>Мінуси:</strong> делікатний шлунково-кишковий
+                        тракт.</p>
+                </div>
+            </article>
+
+            <!-- Голландський карлик -->
+            <article class="card" id="netherland">
+                <img src="breeds/netherland.jpg" alt="Голландський карлик">
+                <div class="body">
+                    <h3>Голландський карлик (Netherland Dwarf)</h3>
+                    <div class="meta"><span class="chip">декор</span><span class="chip">0.9–1.3 кг</span></div>
+                    <p>Дуже маленький, з короткою мордочкою і великими очима. Популярний у містах як домашній
+                        улюбленець.</p>
+                    <p><strong>Плюси:</strong> мінімум місця. <strong>Мінуси:</strong> чутливість до раціону,
+                        неприпустимі різкі
+                        зміни корму.</p>
+                </div>
+            </article>
+
+            <!-- Левеня -->
+            <article class="card" id="lionhead">
+                <img src="breeds/lionhead.jpg" alt="Левеня (Lionhead)">
+                <div class="body">
+                    <h3>Левеня (Lionhead)</h3>
+                    <div class="meta"><span class="chip">декор</span><span class="chip">1.2–1.8 кг</span><span
+                            class="chip">«грива»</span></div>
+                    <p>Декоративна порода з «гривою» навколо шиї. Потребує регулярного вичісування, інакше ковтування
+                        шерсті
+                        призводить до проблем із травленням.</p>
+                    <p><strong>Плюси:</strong> дуже привабливий вигляд. <strong>Мінуси:</strong> догляд за шерстю.</p>
+                </div>
+            </article>
+
+
+        </div>
+
+        <!-- /grid -->
+
+        <div class="note" style="margin-top:18px">
+            <h2 style="margin-top:0">Швидкі поради з вибору породи</h2>
+            <p><strong>Для м’яса</strong>: почни з каліфорнійського або новозеландського білого — швидкий приріст і
+                прогнозовані результати. Якщо є простір і бюджет кормів — додай фландра чи велетнів.</p>
+            <p><strong>Для хутра</strong>: рекс, радянська/велика шиншила, віденський блакитний, чорно-бурий, полтавське
+                срібло. Важлива сухість, вентиляція та мінеральні добавки для шерсті.</p>
+            <p><strong>Для дому</strong>: карликовий баран, голландський карлик, левеня, рекс. Став акцент на тишу,
+                чистоту, збалансовану годівлю та регулярне вичісування довгошерстих.</p>
+            <p><strong>Менеджмент</strong>: веди облік злучок, окролів, приростів; фіксуй раціони й вакцинації. Чиста
+                вода, сіно ad libitum, поступове введення зелених кормів — база здоров’я.</p>
+        </div>
+
+        <div class="toolbar" style="margin-top:14px; display:flex; justify-content:center;">
+            <a class="btn" href="index.html">⬅ Повернутися на головну</a>
+        </div>
+
+    </div><!-- /wrap -->
+
+    <footer>
+        © 2025 «Кролівництво від А до Я».
+    </footer>
+</body>
+
+</html>

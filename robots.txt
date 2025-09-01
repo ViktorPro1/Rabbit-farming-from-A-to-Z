@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rabbit-farming-from-a-to-ja.netlify.app/sitemap.xml
